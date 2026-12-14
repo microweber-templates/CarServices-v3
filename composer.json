@@ -17,7 +17,8 @@
         "base"
     ],
     "extra": {
-        "preview_url": "https://templates.microweber.com/carservices/public"
+        "preview_url": "https://templates.microweber.com/carservices/public",
+        "target-dir": "CarServices"
     },
-    "target-dir": "CarServices"
+    "license": "MIT"
 }
