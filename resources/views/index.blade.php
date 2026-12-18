@@ -1,13 +1,16 @@
 @extends('templates.base::layouts.master')
 
 @section('head')
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap">
+<link rel="stylesheet" href="/vendor/microweber-packages/frontend-assets-libs/mw-icons-mind/line/style.css">
+<link rel="stylesheet" href="/vendor/microweber-packages/frontend-assets-libs/mdi/css/materialdesignicons.min.css">
 <style>
     body.CarServices .navigation-holder,
     body.CarServices #footer-layout,
     body.CarServices .mw-powered-by { display: none !important; }
-    .garage { color: #222; background: #fff; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
-    .garage h1, .garage h2, .garage h3, .garage p, .garage a, .garage li, .garage label, .garage button, .garage span {
-        font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    .garage { color: #222; background: #fff; font-family: "Jost", sans-serif; }
+    .garage h1, .garage h2, .garage h3, .garage p, .garage a, .garage li, .garage label, .garage button, .garage span, .garage small {
+        font-family: "Jost", sans-serif;
     }
     .garage a { text-decoration: none; }
     .garage, .garage * { box-sizing: border-box; }
@@ -17,7 +20,10 @@
         display: flex; align-items: center; justify-content: space-between; gap: 16px;
         max-width: 1180px; margin: 0 auto; padding: 22px 20px; min-height: 106px; position: relative;
     }
-    .garage a.garage-wordmark { color: #fff; font-weight: 700; font-size: 20px; letter-spacing: 0.06em; }
+    .garage a.garage-wordmark {
+        color: #fff; font-weight: 400; font-size: 20px; letter-spacing: 0;
+        display: inline-flex; align-items: center; width: 210px; height: 54px; line-height: 54px; white-space: nowrap;
+    }
     .garage-nav { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; }
     .garage-nav a { color: #fff; font-size: 20px; }
     .garage-burger { display: none; width: 25px; height: 25px; padding: 0; border: 0; background: transparent; color: #fff; align-items: center; justify-content: center; }
@@ -32,8 +38,8 @@
     }
     .garage-hero::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.28); }
     .garage-hero-copy { position: relative; z-index: 1; width: 100%; max-width: none; padding: 80px 24px; }
-    .garage-hero h1 { color: #fff; font-size: 62px; font-weight: 600; letter-spacing: 0; margin: 0 0 18px; line-height: 1.15; white-space: nowrap; }
-    .garage-hero p { margin: 0 0 28px; font-size: 20px; letter-spacing: 0.08em; }
+    .garage-hero h1 { color: #fff; font-size: 62px; font-weight: 400; letter-spacing: 0; margin: 0 0 18px; line-height: 93px; white-space: nowrap; }
+    .garage .garage-hero p { margin: 0 0 28px; font-size: 20px; letter-spacing: 0.08em; color: #fff !important; }
     .garage a.garage-btn, .garage button.garage-btn {
         display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
         background: rgb(0, 48, 152); color: #fff; min-height: 64px; padding: 16px 53px;
@@ -60,7 +66,9 @@
     .garage-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .garage-grid img { width: 100%; height: 150px; object-fit: cover; display: block; }
     .garage-services { text-align: center; padding: 64px 20px 20px; }
-    .garage-services h2 { font-size: 36px; margin: 0 0 8px; }
+    .garage-services h2, .garage-comfort h2, .garage-promos h2, .garage-reviews h2, .garage-request h2 {
+        font-size: 52px; font-weight: 700; line-height: 78px; margin: 0 0 8px;
+    }
     .garage-services .garage-lead { color: #888; margin: 0 0 28px; }
     .garage-service-row {
         max-width: 1040px; margin: 0 auto 40px; display: grid;
@@ -70,39 +78,45 @@
     .garage-service-nav li { margin: 0 0 14px; color: #9a9a9a; font-size: 13px; letter-spacing: 0.04em; }
     .garage-service-nav .is-on { color: #222; font-weight: 700; }
     .garage-service-row h3 { margin: 0 0 10px; font-size: 28px; }
-    .garage-service-row ul { margin: 0; padding-left: 18px; color: #444; line-height: 1.7; }
+    .garage-service-row ul.garage-items { margin: 0; padding-left: 0; list-style: none; color: #444; line-height: 1.7; }
     .garage-service-row img { width: 100%; height: 180px; object-fit: cover; }
     .garage-comfort { background: #f3f3f3; text-align: center; padding: 70px 20px; }
-    .garage-comfort h2 { font-size: 36px; margin: 0 0 8px; }
     .garage-comfort .garage-lead { color: #777; margin: 0 0 36px; }
     .garage-comfort-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .garage-comfort h3 { margin: 10px 0 6px; }
     .garage-comfort p { color: #666; font-size: 14px; margin: 0; }
-    .garage-icon { width: 48px; height: 48px; }
+    .garage-mark { display: inline-block; width: 72px; height: 72px; font-family: icomoon; font-style: normal; font-size: 72px; line-height: 72px; color: #000; font-weight: 400; }
+    .garage-mark:before { font-family: icomoon; }
     .garage-promos { padding: 70px 20px; }
-    .garage-promos h2 { text-align: center; font-size: 36px; margin: 0; }
+    .garage-promos h2 { text-align: center; }
     .garage-promos .garage-lead { text-align: center; color: #888; }
     .garage-promo {
         max-width: 980px; margin: 28px auto; display: grid; grid-template-columns: 1fr 360px; gap: 28px; align-items: center;
     }
     .garage-promo img { width: 100%; height: 210px; object-fit: cover; }
     .garage-date { color: #999; font-size: 12px; letter-spacing: 0.08em; }
-    .garage-promo h3 { margin: 8px 0; font-size: 22px; }
+    .garage-promo h3 { margin: 8px 0; font-size: 44px; font-weight: 400; line-height: 66px; }
+    .garage-promo h3.garage-oil { max-width: 497px; }
     .garage-promo a { color: #1a3fbf; }
     .garage-reviews { background: #f3f3f3; padding: 70px 20px; }
-    .garage-reviews h2 { text-align: center; font-size: 36px; margin: 0 0 28px; }
-    .garage-review-grid { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .garage-reviews h2 { text-align: center; }
+    .garage-review-row { max-width: 1140px; margin: 0 auto; display: flex; align-items: center; gap: 16px; }
+    .garage-review-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .garage-arrow {
+        flex: 0 0 50px; width: 50px; height: 50px; border: 0; border-radius: 50%;
+        background: #f5f5f5; color: #000; font-size: 30px; line-height: 50px; padding: 0; cursor: pointer;
+    }
     .garage-review { background: #fff; border: 1px solid #e5e5e5; padding: 22px; }
     .garage-review h3 { margin: 0; text-align: center; }
     .garage-review .garage-car { text-align: center; color: #666; margin: 4px 0 10px; font-size: 14px; }
     .garage-review p { margin: 0; color: #444; }
     .garage-request { padding: 70px 20px 40px; }
-    .garage-request h2 { text-align: center; font-size: 36px; margin: 0 0 8px; }
+    .garage-request h2 { text-align: center; }
     .garage-request .garage-lead { text-align: center; color: #777; }
     .garage-form { max-width: 860px; margin: 24px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
     .garage-form .garage-wide { grid-column: 1 / -1; }
     .garage-field { display: flex; flex-direction: column; gap: 6px; }
-    .garage-stars { color: #f5b301; letter-spacing: 3px; text-align: center; margin: 6px 0 10px; }
+    .garage-review p.garage-stars { color: #f5b301; letter-spacing: 3px; text-align: center; margin: 0 0 10px; font-size: 20px; }
     .garage-form label { font-weight: 600; }
     .garage-form input, .garage-form select, .garage-form textarea {
         width: 100%; border: 1px solid #ccc; padding: 10px; font: inherit;
@@ -112,20 +126,38 @@
     .garage-footer h2 { color: #fff; font-size: 28px; margin: 0 0 10px; }
     .garage-footer p, .garage-footer a { color: #fff; }
     .garage-footer ul { list-style: none; display: flex; gap: 14px; margin: 12px 0 0; padding: 0; }
-    .garage-copy { background: rgb(0, 48, 152); color: #fff; text-align: center; padding: 8px 14px 22px; font-size: 16px; margin: 0; }
+    .garage-copy { max-width: 1040px; margin: 16px auto 0; color: #fff; text-align: start; padding: 8px 0 0; font-size: 14px; }
     .garage-social { display: flex; gap: 14px; margin-top: 8px; }
+    .garage-social-label { margin: 12px 0 8px; }
+    .garage-footer ul.garage-social-row { list-style: none; display: flex; gap: 8px; margin: 0; padding: 0; }
+    .garage-social-row a {
+        width: 36px; height: 36px; border: 1px solid #fff; border-radius: 50%;
+        display: inline-flex; align-items: center; justify-content: center; color: #fff;
+    }
+    .garage-social-row .mdi { color: #fff; font-size: 24px; line-height: 1; font-family: "Material Design Icons"; }
     @media (max-width: 1024px) {
         .garage-nav { display: none; }
         .garage-burger { display: inline-flex; }
         .garage-header.is-open .garage-nav { display: flex; flex-direction: column; position: absolute; right: 12px; top: 100%; background: rgb(0, 48, 152); min-width: 180px; padding: 8px 0; z-index: 6; }
-        .garage-contact, .garage-service-row, .garage-comfort-grid, .garage-promo, .garage-review-grid, .garage-footer-grid, .garage-form { display: grid; grid-template-columns: 1fr; }
+        .garage-contact, .garage-service-row, .garage-comfort-grid, .garage-promo, .garage-footer-grid, .garage-form { display: grid; grid-template-columns: 1fr; }
+        .garage-review-grid { grid-template-columns: 1fr; }
         .garage-grid { grid-template-columns: 1fr 1fr; }
         .garage-form .garage-wide { grid-column: auto; }
     }
+    @media (max-width: 1024px) {
+        .garage-services h2, .garage-comfort h2, .garage-promos h2, .garage-reviews h2, .garage-request h2 {
+            font-size: 24.71px; line-height: 37px;
+        }
+    }
+    @media (max-width: 767px) {
+        .garage-copy { width: fit-content; margin-left: auto; margin-right: auto; text-align: center; }
+    }
     @media (max-width: 575px) {
-        .garage-hero { min-height: 560px; }
-        .garage-hero h1 { font-size: 32px; white-space: normal; }
-        .garage-hero-copy { padding: 48px 16px; }
+        .garage-hero-copy { padding: 48px 0; overflow: visible; }
+        .garage-hero h1 {
+            font-size: 62px; font-weight: 400; line-height: 93px; white-space: normal;
+            width: 432px; max-width: none; margin-left: -28px; text-align: center;
+        }
     }
 </style>
 @endsection
@@ -203,7 +235,7 @@
             </ul>
             <div>
                 <h3>ENGINE WORKS</h3>
-                <ul>
+                <ul class="garage-items">
                     <li>STONE CHIPS</li>
                     <li>DENTS</li>
                     <li>SCRATCHES</li>
@@ -221,17 +253,17 @@
         <p class="garage-lead">You can relax in our waiting room while your car is being repaired</p>
         <div class="garage-comfort-grid">
             <div>
-                <svg class="garage-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 28h16v6H16zM18 20h12v8H18z" fill="none" stroke="#222" stroke-width="1.6"/><path d="M24 12c2 3 2 5 0 8" fill="none" stroke="#222" stroke-width="1.6"/></svg>
+                <i class="garage-mark mw-micon-Coffee" aria-hidden="true"></i>
                 <h3>Tea &amp; Coffee</h3>
                 <p>Tea, coffee and snacks are free for our clients</p>
             </div>
             <div>
-                <svg class="garage-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 30c6-8 8-8 14 0M16 26c4-6 6-6 10 0M22 22c3-4 4-4 6 0" fill="none" stroke="#222" stroke-width="1.6"/></svg>
+                <i class="garage-mark mw-micon-Wifi" aria-hidden="true"></i>
                 <h3>Wi-fi</h3>
                 <p>You can use our free high-speed internet while waiting for your car</p>
             </div>
             <div>
-                <svg class="garage-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 14l16 10-16 10z" fill="#222"/></svg>
+                <i class="garage-mark mw-micon-Google-Play" aria-hidden="true"></i>
                 <h3>TV</h3>
                 <p>We have a television in a waiting room</p>
             </div>
@@ -251,7 +283,7 @@
         </article>
         <article class="garage-promo">
             <div>
-                <h3>We will change your oil for free if your bill is over 70€</h3>
+                <h3 class="garage-oil">We will change your oil for free if your bill is over 70€</h3>
                 <p>We will change your oil for free if your bill is over 70€. You can pay with a credit or debit card.</p>
             </div>
             <img src="{{ template_asset('img/sofia/IwPT9tPchsA-1600.jpg') }}?v=2" alt="Red oil bottles">
@@ -260,19 +292,22 @@
 
     <section class="garage-reviews" id="reviews">
         <h2>Our clients</h2>
-        <div class="garage-review-grid">
-            <article class="garage-review">
-                <p>A very good service. Prices are a bit high for the rendered services (oil change, tune-up &amp; new battery).</p>
-                <p class="garage-stars" aria-label="five stars">★★★★★</p>
-                <h3>Steven</h3>
-                <p class="garage-car">BMW 525</p>
-            </article>
-            <article class="garage-review">
-                <p>A very good service. Prices are a bit high for the rendered services (oil change, tune-up &amp; new battery).</p>
-                <p class="garage-stars" aria-label="five stars">★★★★★</p>
-                <h3>Steven</h3>
-                <p class="garage-car">BMW 525</p>
-            </article>
+        <div class="garage-review-row">
+            <button class="garage-arrow" type="button" aria-label="Previous">‹</button>
+            <div class="garage-review-grid">
+                <article class="garage-review">
+                    <p class="garage-stars" aria-label="five stars">★★★★★</p>
+                    <p>A very good service. Prices are a bit high for the rendered services (oil change, tune-up &amp; new battery).</p>
+                    <h3>Steven</h3>
+                </article>
+                <article class="garage-review">
+                    <p class="garage-stars" aria-label="five stars">★★★★★</p>
+                    <p>A very good service. Prices are a bit high for the rendered services (oil change, tune-up &amp; new battery).</p>
+                    <h3>Steven</h3>
+                    <p class="garage-car">BMW 525</p>
+                </article>
+            </div>
+            <button class="garage-arrow" type="button" aria-label="Next">›</button>
         </div>
     </section>
 
@@ -327,6 +362,12 @@
                 <p><a href="tel:1234567890">123-456-7890</a></p>
                 <p>Email</p>
                 <p><a href="mailto:mail@yourcompany.com">mail@yourcompany.com</a></p>
+                <p class="garage-social-label">Social</p>
+                <ul class="garage-social-row">
+                    <li><a href="https://facebook.com/" aria-label="Facebook"><i class="mdi mdi-facebook"></i></a></li>
+                    <li><a href="https://twitter.com/" aria-label="Twitter"><i class="mdi mdi-twitter"></i></a></li>
+                    <li><a href="https://linkedin.com/" aria-label="LinkedIn"><i class="mdi mdi-linkedin"></i></a></li>
+                </ul>
             </div>
             <div>
                 <p>California</p>
@@ -335,8 +376,8 @@
                 <p>74 Howell Islands Suite 834 Rochester, NY</p>
             </div>
         </div>
+        <p class="garage-copy">© All Rights Reserved.</p>
     </footer>
-    <p class="garage-copy">© All Rights Reserved.</p>
 </div>
 <script>
     document.querySelector('.garage-burger').addEventListener('click', function () {
