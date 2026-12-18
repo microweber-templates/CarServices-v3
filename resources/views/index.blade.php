@@ -10,28 +10,35 @@
         font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     }
     .garage a { text-decoration: none; }
-    .garage-header { position: absolute; top: 0; left: 0; right: 0; z-index: 5; color: #fff; }
+    .garage, .garage * { box-sizing: border-box; }
+    .garage { overflow-x: hidden; }
+    .garage-header { position: relative; z-index: 5; background: rgb(0, 48, 152); color: #fff; }
     .garage-bar {
         display: flex; align-items: center; justify-content: space-between; gap: 16px;
-        max-width: 1180px; margin: 0 auto; padding: 22px 20px;
+        max-width: 1180px; margin: 0 auto; padding: 22px 20px; min-height: 106px; position: relative;
     }
-    .garage-wordmark { color: #fff; font-weight: 700; font-size: 22px; }
-    .garage-nav { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
-    .garage-nav a { color: #fff; font-size: 15px; }
-    .garage-hours { color: #fff; font-size: 14px; text-align: right; line-height: 1.4; }
+    .garage a.garage-wordmark { color: #fff; font-weight: 700; font-size: 20px; letter-spacing: 0.06em; }
+    .garage-nav { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; }
+    .garage-nav a { color: #fff; font-size: 20px; }
+    .garage-burger { display: none; width: 25px; height: 25px; padding: 0; border: 0; background: transparent; color: #fff; align-items: center; justify-content: center; }
+    .garage-burger span, .garage-burger span:before, .garage-burger span:after { display: block; width: 22px; height: 2px; background: currentColor; position: relative; }
+    .garage-burger span:before, .garage-burger span:after { content: ""; position: absolute; left: 0; }
+    .garage-burger span:before { top: -7px; }
+    .garage-burger span:after { top: 7px; }
     .garage-hero {
-        min-height: 640px; display: flex; align-items: center; justify-content: center;
+        min-height: 800px; display: flex; align-items: center; justify-content: center;
         text-align: center; color: #fff; background: #1c1c1c center / cover no-repeat;
         position: relative;
     }
     .garage-hero::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.28); }
-    .garage-hero-copy { position: relative; z-index: 1; max-width: 860px; padding: 120px 20px 60px; }
-    .garage-hero h1 { color: #fff; font-size: 40px; font-weight: 600; letter-spacing: 0.04em; margin: 0 0 14px; line-height: 1.25; }
-    .garage-hero p { margin: 0 0 22px; font-size: 16px; }
-    .garage-btn {
-        display: inline-block; background: #1a3fbf; color: #fff; padding: 12px 28px; font-weight: 600;
+    .garage-hero-copy { position: relative; z-index: 1; width: 100%; max-width: none; padding: 80px 24px; }
+    .garage-hero h1 { color: #fff; font-size: 62px; font-weight: 600; letter-spacing: 0; margin: 0 0 18px; line-height: 1.15; white-space: nowrap; }
+    .garage-hero p { margin: 0 0 28px; font-size: 20px; letter-spacing: 0.08em; }
+    .garage a.garage-btn, .garage button.garage-btn {
+        display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+        background: rgb(0, 48, 152); color: #fff; min-height: 64px; padding: 16px 53px;
+        font-size: 20px; font-weight: 600; border: 0; border-radius: 1px; cursor: pointer;
     }
-    .garage-btn:hover { background: #15349a; color: #fff; }
     .garage-wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px; }
     .garage-contact {
         display: grid; grid-template-columns: 280px 1fr; background: #ececec; margin-top: 28px;
@@ -92,22 +99,33 @@
     .garage-request { padding: 70px 20px 40px; }
     .garage-request h2 { text-align: center; font-size: 36px; margin: 0 0 8px; }
     .garage-request .garage-lead { text-align: center; color: #777; }
-    .garage-form { max-width: 640px; margin: 24px auto 0; display: grid; gap: 12px; }
+    .garage-form { max-width: 860px; margin: 24px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+    .garage-form .garage-wide { grid-column: 1 / -1; }
+    .garage-field { display: flex; flex-direction: column; gap: 6px; }
+    .garage-stars { color: #f5b301; letter-spacing: 3px; text-align: center; margin: 6px 0 10px; }
     .garage-form label { font-weight: 600; }
     .garage-form input, .garage-form select, .garage-form textarea {
         width: 100%; border: 1px solid #ccc; padding: 10px; font: inherit;
     }
-    .garage-footer { background: #111; color: #eee; padding: 40px 20px; }
+    .garage-footer { background: rgb(0, 48, 152); color: #fff; padding: 48px 20px 20px; }
     .garage-footer-grid { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 18px; }
-    .garage-footer h2 { color: #fff; font-size: 22px; margin: 0 0 10px; }
-    .garage-footer a { color: #d7d7d7; }
+    .garage-footer h2 { color: #fff; font-size: 28px; margin: 0 0 10px; }
+    .garage-footer p, .garage-footer a { color: #fff; }
     .garage-footer ul { list-style: none; display: flex; gap: 14px; margin: 12px 0 0; padding: 0; }
-    .garage-copy { background: #f4f4f4; color: #777; text-align: center; padding: 14px; font-size: 13px; margin: 0; }
-    @media (max-width: 800px) {
-        .garage-bar, .garage-contact, .garage-service-row, .garage-comfort-grid, .garage-promo, .garage-review-grid, .garage-footer-grid { display: block; }
+    .garage-copy { background: rgb(0, 48, 152); color: #fff; text-align: center; padding: 8px 14px 22px; font-size: 16px; margin: 0; }
+    .garage-social { display: flex; gap: 14px; margin-top: 8px; }
+    @media (max-width: 1024px) {
+        .garage-nav { display: none; }
+        .garage-burger { display: inline-flex; }
+        .garage-header.is-open .garage-nav { display: flex; flex-direction: column; position: absolute; right: 12px; top: 100%; background: rgb(0, 48, 152); min-width: 180px; padding: 8px 0; z-index: 6; }
+        .garage-contact, .garage-service-row, .garage-comfort-grid, .garage-promo, .garage-review-grid, .garage-footer-grid, .garage-form { display: grid; grid-template-columns: 1fr; }
         .garage-grid { grid-template-columns: 1fr 1fr; }
-        .garage-hero h1 { font-size: 28px; }
-        .garage-hours { text-align: left; margin-top: 8px; }
+        .garage-form .garage-wide { grid-column: auto; }
+    }
+    @media (max-width: 575px) {
+        .garage-hero { min-height: 560px; }
+        .garage-hero h1 { font-size: 32px; white-space: normal; }
+        .garage-hero-copy { padding: 48px 16px; }
     }
 </style>
 @endsection
@@ -116,7 +134,7 @@
 <div class="garage" id="top">
     <header class="garage-header">
         <div class="garage-bar">
-            <a class="garage-wordmark" href="#top">Auto repair</a>
+            <a class="garage-wordmark" href="#top">AUTO REPAIR</a>
             <nav aria-label="Primary">
                 <ul class="garage-nav">
                     <li><a href="#about">About us</a></li>
@@ -125,15 +143,15 @@
                     <li><a href="#reviews">Reviews</a></li>
                 </ul>
             </nav>
-            <p class="garage-hours">Mon-Sat: 10:00 – 21:00</p>
+            <button class="garage-burger" type="button" aria-label="Menu"><span></span></button>
         </div>
     </header>
 
-    <section class="garage-hero" style="background-image: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.35)), url('{{ template_asset('img/shop/hero-car.jpg') }}');">
+    <section class="garage-hero" style="background-image: url('{{ template_asset('img/sofia/LaZ6LlfVZ4Q-1600.jpg') }}?v=2');">
         <div class="garage-hero-copy">
-            <h1>QUALITY PROFESSIONAL SERVICE IN NUREMBERG</h1>
-            <p>Toyota, Honda, Subaru, Nissan, Suzuki, Mazda, Mitsubishi</p>
-            <a class="garage-btn" href="#request">Online registration</a>
+            <h1>QUALITY PROFESSIONAL SERVICE IN SOFIA</h1>
+            <p>TOYOTA, HONDA, SUBARU, MERCEDES, BMW, AUDI ETC.</p>
+            <a class="garage-btn" href="#request">ONLINE REGISTRATION</a>
         </div>
     </section>
 
@@ -146,6 +164,7 @@
                 <p>www.yourwebsite.com</p>
                 <p>Pirckheimerstraße, 123A, Nuremberg</p>
                 <p>To follow them and know about them follow us.</p>
+                <p class="garage-social"><a href="#contacts">Facebook</a><a href="#contacts">Twitter</a><a href="#contacts">LinkedIn</a></p>
             </div>
             <div class="garage-map" role="img" aria-label="Map of the shop">
                 <strong>Pirckheimerstraße, 123A, Nuremberg</strong>
@@ -159,14 +178,14 @@
             <p>We use the latest diagnostic equipment to keep up with the demands of modern technology. Whatever your vehicles' needs, we can provide them. Our highly skilled technicians are able to provide servicing, fault troubleshooting, and repairs to all types of vehicles.</p>
             <p class="garage-suits">Our service suits Toyota, Honda, Subaru, Nissan, Suzuki, Mazda, Mitsubishi.</p>
             <div class="garage-grid">
-                <img src="{{ template_asset('img/shop/bay-chassis.jpg') }}" alt="Chassis on a frame rack in the body shop">
-                <img src="{{ template_asset('img/shop/door-repair.jpg') }}" alt="Mechanic working on a car door">
-                <img src="{{ template_asset('img/shop/engine-bay.jpg') }}" alt="Open engine bay">
-                <img src="{{ template_asset('img/shop/dash-blur.jpg') }}" alt="Car interior at dusk">
-                <img src="{{ template_asset('img/shop/paint-booth.jpg') }}" alt="Car inside a paint booth">
-                <img src="{{ template_asset('img/shop/belt-drive.jpg') }}" alt="Serpentine belt and pulleys">
-                <img src="{{ template_asset('img/shop/wheel-gun.jpg') }}" alt="Impact wrench on a wheel">
-                <img src="{{ template_asset('img/shop/shop-lift.jpg') }}" alt="Cars raised on workshop lifts">
+                <img src="{{ template_asset('img/sofia/tn-igorovsyannykov25234-1171502142.webp') }}?v=2" alt="Garage photograph">
+                <img src="{{ template_asset('img/sofia/tn-igorovsyannykov26770-4202344361.webp') }}?v=2" alt="Garage photograph">
+                <img src="{{ template_asset('img/sofia/tn-depositphotos-126814-2509073358.webp') }}?v=2" alt="Garage photograph">
+                <img src="{{ template_asset('img/sofia/tn-emilvilsek377013-3587174337.webp') }}?v=2" alt="Garage photograph">
+                <img src="{{ template_asset('img/sofia/tn-michaelmroczek199391-3064406213.webp') }}?v=2" alt="Garage photograph">
+                <img src="{{ template_asset('img/sofia/tn-chadkirchoff202730-838708666.webp') }}?v=2" alt="Garage photograph">
+                <img src="{{ template_asset('img/sofia/tn-depositphotos-122081-3127512995.webp') }}?v=2" alt="Garage photograph">
+                <img src="{{ template_asset('img/sofia/tn-depositphotos-722814-3988242835.webp') }}?v=2" alt="Garage photograph">
             </div>
         </div>
     </section>
@@ -176,24 +195,24 @@
         <p class="garage-lead">We offer top quality servicing at best prices</p>
         <div class="garage-service-row">
             <ul class="garage-service-nav">
-                <li class="is-on">BODY WORKS</li>
+                <li class="is-on">ENGINE WORKS</li>
+                <li>ELECTRICAL SERVICES</li>
+                <li>BODY WORKS</li>
                 <li>MECHANICAL WORKS</li>
                 <li>TYRE REPLACEMENT AND WHEEL ALIGMENT</li>
-                <li>ELECTRICAL SERVICES</li>
-                <li>ENGINE WORKS</li>
             </ul>
             <div>
-                <h3>Body Works</h3>
+                <h3>ENGINE WORKS</h3>
                 <ul>
-                    <li>Stone chips</li>
-                    <li>Dents</li>
-                    <li>Scratches</li>
-                    <li>Plastic Bumber Repairs</li>
-                    <li>Full Resprais</li>
-                    <li>Classis Straightening</li>
+                    <li>STONE CHIPS</li>
+                    <li>DENTS</li>
+                    <li>SCRATCHES</li>
+                    <li>PLASTIC BUMBER REPAIRS</li>
+                    <li>FULL RESPRAIS</li>
+                    <li>CLASSIS STRAIGHTENING</li>
                 </ul>
             </div>
-            <img src="{{ template_asset('img/shop/shop-lift.jpg') }}" alt="Body shop with cars on lifts">
+            <img src="{{ template_asset('img/sofia/4ORysIjH-mY-1600.jpg') }}?v=2" alt="Person beside a motorcycle">
         </div>
     </section>
 
@@ -212,11 +231,12 @@
                 <p>You can use our free high-speed internet while waiting for your car</p>
             </div>
             <div>
-                <svg class="garage-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 14h16v20H16zM20 34h8" fill="none" stroke="#222" stroke-width="1.6"/></svg>
+                <svg class="garage-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 14l16 10-16 10z" fill="#222"/></svg>
                 <h3>TV</h3>
                 <p>We have a television in a waiting room</p>
             </div>
         </div>
+        <p><a class="garage-btn" href="#services">LEARN MORE</a></p>
     </section>
 
     <section class="garage-promos">
@@ -224,45 +244,34 @@
         <p class="garage-lead">Follow our news and active promo offers</p>
         <article class="garage-promo">
             <div>
-                <p class="garage-date">OCTOBER, 15–31</p>
                 <h3>Autumn wheels service</h3>
-                <p>Best price for wheels services in October: - 30% for those who are in time. Get ready for the winter!</p>
-                <p><a href="#services">Learn More</a></p>
+                <p>When it comes to tire service, having high-quality, reliable tires is essential for your safety on the road. That's why it's important to trust a professional service to ensure that your tires are in top condition. Whether you need a simple tire rotation, pressure check, or a full tire replacement, a skilled technician can provide you with the service you need to keep your vehicle running smoothly. Not only will properly maintained tires keep you safe, but they can also improve your vehicle's performance and fuel efficiency. By investing in regular tire service, you can extend the life of your tires and save money in the long run. So don't wait until it's too late – visit a tire service provider today to make sure your tires are in optimal condition.</p>
             </div>
-            <img src="{{ template_asset('img/shop/wheel-gun.jpg') }}" alt="Wheel service in the shop">
+            <img src="{{ template_asset('img/sofia/O_ufcLVTAYw-1600.jpg') }}?v=2" alt="Wheel close-up">
         </article>
         <article class="garage-promo">
             <div>
-                <p class="garage-date">OCTOBER, 1–25</p>
-                <h3>We will change your oil for free if your bill is more than €72€</h3>
+                <h3>We will change your oil for free if your bill is over 70€</h3>
                 <p>We will change your oil for free if your bill is over 70€. You can pay with a credit or debit card.</p>
             </div>
-            <img src="{{ template_asset('img/shop/oil-pour.jpg') }}" alt="Oil poured into an engine">
+            <img src="{{ template_asset('img/sofia/IwPT9tPchsA-1600.jpg') }}?v=2" alt="Red oil bottles">
         </article>
     </section>
 
     <section class="garage-reviews" id="reviews">
-        <h2>Our clients' reviews</h2>
+        <h2>Our clients</h2>
         <div class="garage-review-grid">
             <article class="garage-review">
+                <p>A very good service. Prices are a bit high for the rendered services (oil change, tune-up &amp; new battery).</p>
+                <p class="garage-stars" aria-label="five stars">★★★★★</p>
                 <h3>Steven</h3>
                 <p class="garage-car">BMW 525</p>
+            </article>
+            <article class="garage-review">
                 <p>A very good service. Prices are a bit high for the rendered services (oil change, tune-up &amp; new battery).</p>
-            </article>
-            <article class="garage-review">
-                <h3>Tamish</h3>
-                <p class="garage-car">KIA Rio</p>
-                <p>This is a great service! I particularly appreciate the mechanic checking their records to see whether some of the scheduled work had already been done.</p>
-            </article>
-            <article class="garage-review">
-                <h3>Leo</h3>
-                <p class="garage-car">Honda Brio</p>
-                <p>I've left my Toyota late at night with the battery almost dead. I was able to come by the next morning to discuss repairs, and you were able to revive it!</p>
-            </article>
-            <article class="garage-review">
-                <h3>Ronald Mann</h3>
-                <p class="garage-car">Nissan X-trail</p>
-                <p>If there was a 10 I would give it to you! Very thankful for the good and friendly service.</p>
+                <p class="garage-stars" aria-label="five stars">★★★★★</p>
+                <h3>Steven</h3>
+                <p class="garage-car">BMW 525</p>
             </article>
         </div>
     </section>
@@ -271,33 +280,41 @@
         <h2>Request our service</h2>
         <p class="garage-lead">Fill out the form below so that we can get in touch with you to set a convenient time</p>
         <form class="garage-form" action="#request" method="get">
-            <label for="garage-name">Name</label>
-            <input id="garage-name" name="name" type="text">
-            <label for="garage-email">Email</label>
-            <input id="garage-email" name="email" type="email">
-            <label for="garage-model">Car model</label>
-            <select id="garage-model" name="model">
-                <option>Toyoya</option>
-                <option>Honda</option>
-                <option>Subaru</option>
-                <option>Nissan</option>
-                <option>Suzuki</option>
-                <option>Mazda</option>
-                <option>Mitsubishi</option>
-            </select>
-            <label for="garage-year">Year</label>
-            <input id="garage-year" name="year" type="text">
-            <label for="garage-message">Message</label>
-            <textarea id="garage-message" name="message" rows="4"></textarea>
-            <button class="garage-btn" type="submit">Send</button>
+            <div class="garage-field">
+                <label for="garage-name">Name</label>
+                <input id="garage-name" name="name" type="text">
+            </div>
+            <div class="garage-field">
+                <label for="garage-email">Email</label>
+                <input id="garage-email" name="email" type="email">
+            </div>
+            <div class="garage-field">
+                <label for="garage-model">Car model</label>
+                <select id="garage-model" name="model">
+                    <option>Toyoya</option>
+                    <option>Honda</option>
+                    <option>Subaru</option>
+                    <option>Nissan</option>
+                    <option>Suzuki</option>
+                    <option>Mazda</option>
+                    <option>Mitsubishi</option>
+                </select>
+            </div>
+            <div class="garage-field">
+                <label for="garage-year">Year</label>
+                <input id="garage-year" name="year" type="text">
+            </div>
+            <label class="garage-wide" for="garage-message">Message</label>
+            <textarea class="garage-wide" id="garage-message" name="message" rows="4"></textarea>
+            <button class="garage-btn garage-wide" type="submit">Send</button>
         </form>
     </section>
 
     <footer class="garage-footer">
         <div class="garage-footer-grid">
             <div>
-                <h2>Auto repair</h2>
-                <p>Pirckheimerstraße, 123A, Nuremberg</p>
+                <h2>Website Builder and CMS</h2>
+                <p>Microweber is a website builder and content management system of new generation.</p>
                 <ul>
                     <li><a href="#about">About us</a></li>
                     <li><a href="#services">Services</a></li>
@@ -307,14 +324,23 @@
             </div>
             <div>
                 <p>Phone</p>
-                <p><a href="tel:+123456789">+12 345 6789</a></p>
+                <p><a href="tel:1234567890">123-456-7890</a></p>
+                <p>Email</p>
+                <p><a href="mailto:mail@yourcompany.com">mail@yourcompany.com</a></p>
             </div>
             <div>
-                <p>Email</p>
-                <p><a href="mailto:email@yourwebsite.com">email@yourwebsite.com</a></p>
+                <p>California</p>
+                <p>21 Lebsack Harbor Apt. 276 Palo Alto, CA</p>
+                <p>New York</p>
+                <p>74 Howell Islands Suite 834 Rochester, NY</p>
             </div>
         </div>
     </footer>
-    <p class="garage-copy">© All Rights Reserved. Auto repair</p>
+    <p class="garage-copy">© All Rights Reserved.</p>
 </div>
+<script>
+    document.querySelector('.garage-burger').addEventListener('click', function () {
+        document.querySelector('.garage-header').classList.toggle('is-open');
+    });
+</script>
 @endsection
