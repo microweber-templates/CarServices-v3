@@ -64,7 +64,7 @@
     .garage-contact h2 { margin: 0 0 22px; font-size: 32px; }
     .garage-contact p { margin: 0 0 14px; }
     .garage-contact a { color: #1a3fbf; }
-    .garage-map { width: 100%; height: 606px; min-height: 606px; border: 0; display: block; }
+    .garage-map { width: 100%; height: 606px; min-height: 606px; border: 0; display: block; object-fit: cover; }
     .garage-contact .garage-social { gap: 21px; }
     .garage-contact .garage-social a,
     .garage-contact .garage-social .mdi,
@@ -228,7 +228,7 @@
                     <a href="https://linkedin.com/" aria-label="LinkedIn" target="_blank"><i class="mdi mdi-linkedin"></i></a>
                 </p>
             </div>
-            <iframe class="garage-map" title="Map of One Infinite Loop, Cupertino" src="https://maps.google.com/maps?q=One+Infinite+Loop,+Cupertino,+CA+95014,+United+States&hl=en&z=14&output=embed"></iframe>
+            <img class="garage-map" alt="Map of One Infinite Loop, Cupertino" src="{{ template_asset('img/map-cupertino.jpg') }}">
         </div>
     </div>
 
