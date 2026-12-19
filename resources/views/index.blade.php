@@ -38,6 +38,17 @@
     }
     .garage-hero::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.28); }
     .garage-hero-copy { position: relative; z-index: 1; width: 100%; max-width: none; padding: 80px 24px; }
+    .garage-hero-nav {
+        position: absolute; top: 50%; z-index: 2; width: 60px; height: 60px; padding: 0; border: 0; border-radius: 50%;
+        background-color: rgb(245, 245, 245); background-repeat: no-repeat; background-position: center; background-size: 40px 40px;
+        background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' height='40' viewBox='0 -960 960 960' width='40'><path d='M530.565-480.41 339.796-671.436l35.794-35.794 226.563 226.82L375.59-253.847l-35.794-35.794L530.565-480.41Z'/></svg>");
+        cursor: pointer;
+    }
+    .garage-hero-prev { left: 50px; transform: translateY(-50%) scaleX(-1); }
+    .garage-hero-next { right: 50px; transform: translateY(-50%); }
+    .garage-dots { position: absolute; left: 0; right: 0; bottom: 30px; z-index: 2; display: flex; justify-content: center; gap: 8px; }
+    .garage-dots span { width: 15px; height: 15px; border-radius: 50%; background: #fff; opacity: 0.2; }
+    .garage-dots span:first-child { opacity: 1; }
     .garage-hero h1 { color: #fff; font-size: 62px; font-weight: 400; letter-spacing: 0; margin: 0 0 18px; line-height: 93px; white-space: nowrap; }
     .garage .garage-hero p { margin: 0 0 28px; font-size: 20px; letter-spacing: 0.08em; color: #fff !important; }
     .garage a.garage-btn, .garage button.garage-btn {
@@ -53,14 +64,22 @@
     .garage-contact h2 { margin: 0 0 22px; font-size: 32px; }
     .garage-contact p { margin: 0 0 14px; }
     .garage-contact a { color: #1a3fbf; }
-    .garage-map {
-        min-height: 280px; background:
-            linear-gradient(#d9d9d9, #d9d9d9) center / 100% 8px no-repeat,
-            linear-gradient(#c5c5c5, #c5c5c5) center / 8px 100% no-repeat,
-            #e7e4dc;
-        display: flex; align-items: flex-end; padding: 18px;
+    .garage-map { width: 100%; height: 606px; min-height: 606px; border: 0; display: block; }
+    .garage-contact .garage-social { gap: 21px; }
+    .garage-contact .garage-social a,
+    .garage-contact .garage-social .mdi,
+    .garage-contact .garage-social .mdi:before { color: rgb(0, 48, 152); }
+    .garage-contact .garage-social .mdi { font-size: 40px; line-height: 1; font-family: "Material Design Icons"; }
+    .garage-after { max-width: 860px; margin: 28px auto 0; text-align: center; }
+    .garage-after p { margin: 0 0 8px; }
+    .garage-after a { color: rgb(0, 48, 152); }
+    .garage-pills { list-style: none; display: flex; justify-content: center; gap: 5px; margin: 12px 0 0; padding: 0; }
+    .garage-pills a {
+        width: 45px; height: 45px; border-radius: 50%; background: #fff;
+        display: inline-flex; align-items: center; justify-content: center; color: rgb(0, 48, 152);
     }
-    .garage-map strong { background: #fff; padding: 8px 12px; }
+    .garage-pills .mdi,
+    .garage-pills .mdi:before { color: rgb(0, 48, 152); font-size: 24px; line-height: 1; font-family: "Material Design Icons"; }
     .garage-about p { color: #444; line-height: 1.6; max-width: 820px; margin: 18px auto; }
     .garage-suits { text-align: center; color: #666; margin: 10px 0 22px; }
     .garage-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
@@ -158,6 +177,10 @@
             font-size: 62px; font-weight: 400; line-height: 93px; white-space: normal;
             width: 432px; max-width: none; margin-left: -28px; text-align: center;
         }
+        .garage-hero-nav { width: 50px; height: 50px; top: 347px; background-color: transparent; }
+        .garage-hero-prev { left: 10px; transform: scaleX(-1); }
+        .garage-hero-next { right: 10px; transform: none; }
+        .garage-map { height: 400px; min-height: 400px; }
     }
 </style>
 @endsection
@@ -180,11 +203,14 @@
     </header>
 
     <section class="garage-hero" style="background-image: url('{{ template_asset('img/sofia/LaZ6LlfVZ4Q-1600.jpg') }}?v=2');">
+        <button class="garage-hero-nav garage-hero-prev" type="button" aria-label="Previous slide"></button>
+        <button class="garage-hero-nav garage-hero-next" type="button" aria-label="Next slide"></button>
         <div class="garage-hero-copy">
             <h1>QUALITY PROFESSIONAL SERVICE IN SOFIA</h1>
             <p>TOYOTA, HONDA, SUBARU, MERCEDES, BMW, AUDI ETC.</p>
             <a class="garage-btn" href="#request">ONLINE REGISTRATION</a>
         </div>
+        <div class="garage-dots" aria-hidden="true"><span></span><span></span><span></span></div>
     </section>
 
     <div class="garage-wrap" id="contacts">
@@ -196,11 +222,13 @@
                 <p>www.yourwebsite.com</p>
                 <p>Pirckheimerstraße, 123A, Nuremberg</p>
                 <p>To follow them and know about them follow us.</p>
-                <p class="garage-social"><a href="#contacts">Facebook</a><a href="#contacts">Twitter</a><a href="#contacts">LinkedIn</a></p>
+                <p class="garage-social">
+                    <a href="https://facebook.com/" aria-label="Facebook" target="_blank"><i class="mdi mdi-facebook"></i></a>
+                    <a href="https://twitter.com/" aria-label="Twitter" target="_blank"><i class="mdi mdi-twitter"></i></a>
+                    <a href="https://linkedin.com/" aria-label="LinkedIn" target="_blank"><i class="mdi mdi-linkedin"></i></a>
+                </p>
             </div>
-            <div class="garage-map" role="img" aria-label="Map of the shop">
-                <strong>Pirckheimerstraße, 123A, Nuremberg</strong>
-            </div>
+            <iframe class="garage-map" title="Map of One Infinite Loop, Cupertino" src="https://maps.google.com/maps?q=One+Infinite+Loop,+Cupertino,+CA+95014,+United+States&hl=en&z=14&output=embed"></iframe>
         </div>
     </div>
 
@@ -284,7 +312,7 @@
         <article class="garage-promo">
             <div>
                 <h3 class="garage-oil">We will change your oil for free if your bill is over 70€</h3>
-                <p>We will change your oil for free if your bill is over 70€. You can pay with a credit or debit card.</p>
+                <p>You can pay with credit or debit card.</p>
             </div>
             <img src="{{ template_asset('img/sofia/IwPT9tPchsA-1600.jpg') }}?v=2" alt="Red oil bottles">
         </article>
@@ -343,6 +371,15 @@
             <textarea class="garage-wide" id="garage-message" name="message" rows="4"></textarea>
             <button class="garage-btn garage-wide" type="submit">Send</button>
         </form>
+        <div class="garage-after">
+            <p><a href="mailto:info@company.com">info@company.com</a></p>
+            <p>6100 Your address here<br>Palo Alto, CA</p>
+            <ul class="garage-pills">
+                <li><a href="https://facebook.com/" aria-label="Facebook" target="_blank"><i class="mdi mdi-facebook"></i></a></li>
+                <li><a href="https://twitter.com/" aria-label="Twitter" target="_blank"><i class="mdi mdi-twitter"></i></a></li>
+                <li><a href="https://linkedin.com/" aria-label="LinkedIn" target="_blank"><i class="mdi mdi-linkedin"></i></a></li>
+            </ul>
+        </div>
     </section>
 
     <footer class="garage-footer">
