@@ -171,11 +171,22 @@
     @media (max-width: 767px) {
         .garage-copy { width: fit-content; margin-left: auto; margin-right: auto; text-align: center; }
     }
-    @media (max-width: 575px) {
-        .garage-hero-copy { padding: 48px 0; overflow: visible; }
+    @media (max-width: 1279px) {
+        .garage-hero-copy { padding-left: 24px; padding-right: 24px; box-sizing: border-box; }
         .garage-hero h1 {
-            font-size: 62px; font-weight: 400; line-height: 93px; white-space: normal;
-            width: 432px; max-width: none; margin-left: -28px; text-align: center;
+            white-space: normal;
+            width: auto;
+            max-width: 100%;
+            margin-left: 0;
+            font-size: 42px;
+            line-height: 1.2;
+        }
+    }
+    @media (max-width: 575px) {
+        .garage-hero-copy { padding: 48px 20px; overflow: hidden; }
+        .garage-hero h1 {
+            font-size: 32px; font-weight: 400; line-height: 1.25; white-space: normal;
+            width: auto; max-width: 100%; margin-left: 0; text-align: center;
         }
         .garage-hero-nav { width: 50px; height: 50px; top: 347px; background-color: transparent; }
         .garage-hero-prev { left: 10px; transform: scaleX(-1); }
